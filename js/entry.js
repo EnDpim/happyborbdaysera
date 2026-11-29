@@ -18,6 +18,7 @@ if (!root.classList.contains('skip-entry')) {
   entryButton.addEventListener('click', () => {
     entry.classList.add('opening');       // show the opened envelope
     bgm.play().catch(() => {});           // start the music
+    launchConfetti();
     try { sessionStorage.setItem('entered', '1'); } catch (e) {}
 
     setTimeout(() => {

@@ -1,7 +1,7 @@
 /* ---------- Basics ---------- */
 @font-face {
     font-family: "MyFont";
-    src: url("../assets/fonts/ShortStack-Regular.ttf") format("truetype");
+    src: url("../assets/fonts/font.ttf") format("truetype");
     font-display: swap;
 }
 
@@ -20,6 +20,7 @@ body {
 
 p {
     font-size: 1.35rem;
+    font-weight: 500;
 }
 
 a {
@@ -44,9 +45,17 @@ img {
 /* ---------- Title and intro text at the top ---------- */
 .intro {
     max-width: 900px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem 3rem;
+    margin: 2rem auto 3rem;
+    /* space above, and space before the trail starts */
+    padding: 3rem 2rem;
     text-align: center;
+
+    background: #fff7fa;
+    /* solid, lighter than the page */
+    border-radius: 24px;
+    /* rounded corners; use 0 for sharp ones */
+    border: 3px solid #f3bfd0;
+    /* optional outline */
 }
 
 .intro h1 {
@@ -61,6 +70,7 @@ img {
     max-width: 60ch;
     /* keeps lines a comfortable length */
     margin: 0 auto;
+    text-align: justify;
 }
 
 /* ---------- The map ----------
@@ -114,7 +124,7 @@ img {
    (We use "nth-of-type" because the trail <div> is also in the map.) */
 .tile:nth-of-type(4n + 1) {
     align-self: flex-start;
-    margin-left: 6%;
+    margin-left: 11%;
 }
 
 .tile:nth-of-type(4n + 2) {
@@ -124,7 +134,12 @@ img {
 
 .tile:nth-of-type(4n + 3) {
     align-self: flex-start;
-    margin-left: 24%;
+    margin-left: 12%;
+}
+
+.tile:nth-of-type(4n + 4) {
+    align-self: flex-end;
+    margin-right: 13%;
 }
 
 /* Keyboard users get a simple outline when they tab onto a tile */
@@ -177,13 +192,29 @@ img {
 
 .back-link {
     display: inline-block;
-    color: #5b3fe0;
-    font-weight: 600;
-    transition: transform 0.2s;
+    padding: 0.6rem 1.4rem;
+    margin-bottom: 1.5rem;
+
+    background: #fff7fa;
+    color: #3a3b55;
+    border: 3px solid #f3bfd0;
+    border-radius: 999px;
+    /* pill shape */
+    box-shadow: 0 4px 0 #f3bfd0;
+    /* flat "button" edge */
+
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    /* removes the underline */
+    cursor: pointer;
 }
 
 .back-link:hover {
-    transform: translateX(-4px);
+    background: #ffd6e3;
+    transform: translateY(2px);
+    /* looks pressed down */
+    box-shadow: 0 2px 0 #f3bfd0;
 }
 
 /* ---------- Text beside each envelope ---------- */
@@ -192,11 +223,13 @@ img {
     top: 50%;
     /* vertically centered on the envelope */
     transform: translateY(-50%);
-    width: 200px;
+    width: 500px;
     /* how wide the text block can be */
     font-size: 1.35rem;
+    font-weight: 500;
     line-height: 1.35;
-    color: #3a3b55;
+    color: #541A47;
+    pointer-events: none;
 }
 
 /* Left-hand envelopes (1st, 3rd, 5th...): text goes on the RIGHT */
@@ -353,6 +386,35 @@ html.entry-active body {
     letter-spacing: 0.05em;
     pointer-events: none;
     /* clicks pass through to the envelope */
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: 700px;
+    margin: 2rem auto;
+    border: 3px solid #f3bfd0;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.text-box {
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    /* centered, with a gap below each box */
+    padding: 1.5rem 2rem;
+
+    background: #fff7fa;
+    border: 3px solid #f3bfd0;
+    border-radius: 20px;
+    box-shadow: 0 5px 0 #f3bfd0;
+}
+
+.text-box p {
+    margin: 0;
+    line-height: 1.6;
+    color: #3a3b55;
 }
 
 /* ---------- Respect "reduce motion" settings ---------- */
