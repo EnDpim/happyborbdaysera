@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UUUUUUUUUU</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="audio-page">
+
+    <a class="back-link" href="index.html">&larr; Back</a>
+
+    <audio id="track" src="assets/audio/song.mp3" preload="auto"></audio>
+
+    <button id="play-button" class="audio-button" aria-label="Play or pause">
+        <img id="play-icon" src="assets/images/play.png" alt="">
+    </button>
+
+    <script>
+        const audio = document.getElementById("track");
+        const button = document.getElementById("play-button");
+        const icon = document.getElementById("play-icon");
+
+        const PLAY_IMAGE = "assets/images/play.png";
+        const PAUSE_IMAGE = "assets/images/pause.png";
+
+        new Image().src = PAUSE_IMAGE;   // load the pause picture early so it doesn't flicker
+
+        button.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        });
+
+        // The picture follows what the audio is really doing
+        audio.addEventListener("play", () => {icon.src = PAUSE_IMAGE;});
+        audio.addEventListener("pause", () => {icon.src = PLAY_IMAGE;});
+    </script>
+
+</body>
+
+</html>

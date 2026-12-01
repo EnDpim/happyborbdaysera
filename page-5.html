@@ -15,12 +15,23 @@
         <!-- A link back to the main page -->
         <a class="back-link" href="index.html">&larr; Back</a>
 
-        <h1>Happy birthday</h1>
+        <h1>It's my turn to type less gooo</h1>
         <img src="assets/images/tile5-hover.png" alt="Describe the image">
-        <p>But I reached out to everyone I can</p>
+        <p>I type type and type bwau wau wau wau </p>
         <div class="text-box">
-            <p>-Joe</p>
+            <div id="long-text" class="long-text">Loading...</div>
         </div>
+
+        <script>
+            fetch("assets/text/story.txt")
+                .then(response => response.text())
+                .then(text => {
+                    document.getElementById("long-text").textContent = text;
+                })
+                .catch(() => {
+                    document.getElementById("long-text").textContent = "Couldn't load the text.";
+                });
+        </script>
 
     </main>
 

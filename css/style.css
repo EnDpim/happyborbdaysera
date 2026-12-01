@@ -417,6 +417,112 @@ iframe {
     color: #3a3b55;
 }
 
+.long-text {
+    white-space: pre-line;
+    /* keeps your line breaks and blank lines from the file */
+    line-height: 1.7;
+    font-size: 1.25rem;
+    color: #3a3b55;
+}
+
+.trail-text {
+    position: relative;
+    z-index: 1;
+    /* sits above the trail, so the trail hides behind it */
+    align-self: center;
+    width: min(700px, 100%);
+    padding: 1.5rem 2rem;
+
+    background: #fff7fa;
+    /* must be solid so the trail doesn't show through */
+    border: 3px solid #f3bfd0;
+    border-radius: 20px;
+    box-shadow: 0 5px 0 #f3bfd0;
+}
+
+.trail-text p {
+    margin: 0;
+    line-height: 1.6;
+    color: #3a3b55;
+}
+
+.trail-end {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    /* centers it on the end point */
+}
+
+.trail-end::before,
+.trail-end::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 7px;
+    background: #87628B;
+
+    .trail-end {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        transform: translate(-50%, -50%);
+        /* centers it on the end point */
+        border-radius: 50%;
+        background: #f3bfd0;
+        border: 4px solid #fff7fa;
+        box-shadow: 0 0 0 4px #f3bfd0;
+        /* the outer ring */
+    }
+
+    /* the X color */
+}
+
+.trail-end::before {
+    transform: rotate(45deg);
+}
+
+.trail-end::after {
+    transform: rotate(-45deg);
+}
+
+.audio-page {
+    display: flex;
+    align-items: center;
+    /* centers vertically */
+    justify-content: center;
+    /* centers horizontally */
+    min-height: 100vh;
+    margin: 0;
+}
+
+.audio-button {
+    width: 120px;
+    height: 120px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.audio-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.audio-page .back-link {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    margin: 0;
+}
+
 /* ---------- Respect "reduce motion" settings ---------- */
 @media (prefers-reduced-motion: reduce) {
 

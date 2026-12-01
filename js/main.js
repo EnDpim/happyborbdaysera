@@ -42,7 +42,7 @@ function getPoints() {
 
   // Add a start point at the very top and an end point at the very bottom
   points.unshift({ x: mapBox.width / 2, y: 0 });
-  points.push({ x: mapBox.width / 2, y: mapBox.height });
+  points.push({ x: mapBox.width / 2, y: mapBox.height - 60});
 
   return points;
 }
@@ -120,6 +120,13 @@ function drawTrail() {
     piece.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
     trail.appendChild(piece);
   }
+    // ---- A circle at the very end of the trail ----
+  const end = path.getPointAtLength(total);
+  const endMark = document.createElement('div');
+  endMark.className = 'trail-end';
+  endMark.style.left = end.x + 'px';
+  endMark.style.top  = end.y + 'px';
+  trail.appendChild(endMark);
 }
 
 
